@@ -1,45 +1,68 @@
-Problem Statement
-An education company named X Education sells online courses to industry professionals. On any given day, 
-many professionals who are interested in the courses land on their website and browse for courses.
-The company markets its courses on several websites and search engines like Google. 
-Once these people land on the website, they might browse the courses or fill up a form for the course or watch some videos. 
-When these people fill up a form providing their email address or phone number, they are classified to be a lead. Moreover, 
-the company also gets leads through past referrals. Once these leads are acquired, employees from the sales team start making calls, 
-writing emails, etc. Through this process, some of the leads get converted while most do not. 
-The typical lead conversion rate at X education is around 30%.
-Now, although X Education gets a lot of leads, its lead conversion rate is very poor. For example, if, say, they acquire 100 leads in a day,
-only about 30 of them are converted. To make this process more efficient, the company wishes to identify the most potential leads, 
-also known as ‘Hot Leads’. 
-If they successfully identify this set of leads, the lead conversion rate should go up as the sales team will now be focusing more on 
-communicating with the potential leads rather than making calls to everyone. A typical lead conversion process can be represented using 
-the following funnel:
-As you can see, there are a lot of leads generated in the initial stage (top) but only a few of them come out as paying customers from
-the bottom. In the middle stage, you need to nurture the potential leads well (i.e. educating the leads about the product, 
-constantly communicating etc. ) in order to get a higher lead conversion.
-X Education has appointed you to help them select the most promising leads, i.e. the leads that are most likely to convert into paying 
-customers. The company requires you to build a model wherein you need to assign a lead score to each of the leads such that the customers 
-with a higher lead score have a higher conversion chance and the customers with a lower lead score have a lower conversion chance. 
-The CEO, in particular, has given a ballpark of the target lead conversion rate to be around 80%.
+# 🎯 Lead Scoring Model: Finding X Education's Hot Leads
 
- Goals of the Case Study
-There are quite a few goals for this case study:
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-150458?style=flat-square&logo=pandas&logoColor=white)
+![statsmodels](https://img.shields.io/badge/statsmodels-4051B5?style=flat-square)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
+![Model](https://img.shields.io/badge/Model-Logistic_Regression-2EA44F?style=flat-square)
 
-1. Build a logistic regression model to assign a lead score between 0 and 100 to each of the leads which can be used by the company to target potential leads.
- A higher score would mean that the lead is hot, i.e. is most likely to convert whereas a lower score would mean that the lead is cold and will mostly not get converted.
-2. There are some more problems presented by the company which your model should be able to adjust to if the company's requirement changes in the future so you will need to handle these as well.
+> A logistic regression model that gives every lead a 0 to 100 score, so the sales team calls the people most likely to buy first.
 
-The steps are we are using broadly as:-
+## 📌 Business problem
 
-1. Reading and understanding the data
-2. Cleaning the data
-3. Preparing data for Model Building
-4. Model Building
-5. Model Evaluation
-6. Making Predictions on the Test Set
+X Education sells online courses to working professionals. It gets plenty of leads, but only about **30% convert**. The CEO wants a way to find the "hot leads" and push conversion on that group towards **80%**.
 
-Files attached are as:-
-1. Lead Scoring Case study assignment (1).IPYNB
-2. Assignment Subjective Questions.pdf
-3. lead_score_study_ppt_pdf.pdf
-4. Summary.pdf
-5. README.md
+## 📊 Data
+
+- **9,240 leads**, **37 attributes**: lead origin and source, website visits, time on site, last activity, occupation, email and call preferences
+- Target: `Converted` (1 = became a paying customer)
+
+## 🛠️ Approach
+
+1. **Clean:** handled missing values and placeholder categories, and dropped columns with little information.
+2. **Prepare:** dummy-encoded categorical fields, split into train and test sets, and scaled numeric features.
+3. **Model:** built a logistic regression in statsmodels and removed weak features step by step, using p-values and multicollinearity checks.
+4. **Choose the cut-off:** compared accuracy, sensitivity and specificity across probability cut-offs and picked the point where they balance.
+5. **Score:** converted the predicted probability into a 0 to 100 lead score.
+
+## ✅ Results
+
+| Metric | Train | Test |
+| --- | --- | --- |
+| Accuracy | 79.1% | 78.5% |
+| Sensitivity (converted leads caught) | 79.3% | 78.0% |
+| Specificity | 78.9% | 78.9% |
+| ROC AUC | 0.86 | |
+
+Train and test results are within about 1 point of each other, so the model generalises well.
+
+## 🔍 What drives conversion
+
+From the final model's coefficients:
+
+| Raises the chance of converting | Lowers it |
+| --- | --- |
+| Lead came through the **Lead Add Form** | Lead is **unemployed** |
+| More **time spent on the website** | Lead is a **student** |
+| More **total visits** | Lead opted for **Do Not Email** |
+| Last activity was a **phone conversation** or **SMS sent** | |
+| Source is **Welingak Website** or **Olark Chat** | |
+
+## 💡 Recommendations for the sales team
+
+- **Call first:** leads scoring above the cut-off, especially Lead Add Form and Welingak leads who spend long on the site.
+- **Follow up fast:** leads whose last activity was an SMS or phone call are warm, so contact them the same day.
+- **Deprioritise:** Do Not Email leads, students and unemployed leads, unless capacity is free.
+
+## 📁 Files
+
+| File | What it is |
+| --- | --- |
+| `Lead Scoring Case study assignment (1).ipynb` | Full analysis and model |
+| `lead_score_study_ppt_pdf.pdf` | Presentation for business stakeholders |
+| `Summary.pdf` | One-page summary |
+| `Assignment Subjective Questions.pdf` | Written answers on model choices |
+
+---
+
+**Gaurav Chaudhary** · Senior BI Data Analyst · [LinkedIn](https://www.linkedin.com/in/swarndata/) · [All projects](https://github.com/gauravdata007)
